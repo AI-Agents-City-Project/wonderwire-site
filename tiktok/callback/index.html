@@ -17,7 +17,10 @@
 <p>Returning to the Wonderwire app on this computer.</p>
 <p id="manual" hidden>If nothing happens, make sure the app is running, then <a id="link" href="#">continue</a>.</p>
 <script>
-  var target = "http://localhost:3000/tiktok/callback" + location.search;
+  // Wonderwire V2 (the Sim tools service, port 3200) marks its logins with a state starting "v2-"; the rest go to agent-city.
+  var state = new URLSearchParams(location.search).get("state") || "";
+  var port = state.indexOf("v2-") === 0 ? 3200 : 3000;
+  var target = "http://localhost:" + port + "/tiktok/callback" + location.search;
   document.getElementById("link").href = target;
   document.getElementById("manual").hidden = false;
   location.replace(target);
